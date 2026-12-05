@@ -15,7 +15,12 @@ if (chars < 1 || chars > 240) {
 if (REVIEW.trim().length === 0) {
   throw new Error("gate: review is only whitespace");
 }
-if ((REVIEW.match(/\./g) ?? []).length !== 1 || !REVIEW.endsWith(".")) {
+if (
+  (REVIEW.match(/\./g) ?? []).length !== 1 ||
+  !REVIEW.endsWith(".") ||
+  /[!?]/.test(REVIEW) ||
+  REVIEW.includes("\n")
+) {
   throw new Error("gate: review must be exactly one sentence");
 }
 
